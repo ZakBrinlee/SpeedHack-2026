@@ -6,17 +6,17 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/explore", label: "Explore" },
+  { href: "/history", label: "History" },
 ];
 
 export function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="border-b border-border bg-background">
+    <header className="border-b border-[#003b00] bg-black">
       <div className="mx-auto flex h-14 max-w-5xl items-center gap-6 px-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight">
-          SpeedHack
+        <Link href="/" className="text-lg font-semibold tracking-tight text-[#00ff41]">
+          LockDown
         </Link>
         <nav className="flex items-center gap-1">
           {links.map(({ href, label }) => (
@@ -26,8 +26,8 @@ export function Nav() {
               className={cn(
                 "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                 pathname === href
-                  ? "bg-muted text-foreground"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "text-[#00ff41] underline underline-offset-4 decoration-[#00ff41]"
+                  : "text-[#33cc33] hover:text-[#00ff41]"
               )}
             >
               {label}
